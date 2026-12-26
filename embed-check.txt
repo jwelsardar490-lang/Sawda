@@ -1,0 +1,3 @@
+Bookmarklet loader: /stream.js
+Overlay script: /bot.js
+Logo: /ra-win-logo.jpg

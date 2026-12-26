@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#08090c">
+<title>RA WIN</title>
+<style>
+:root{color-scheme:dark;--red:#ff173f;--white:#f7f7fb;--green:#00f59b}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent;font-family:Inter,Arial,sans-serif}
+#ra-win-root{position:fixed;inset:0;z-index:2147483647;pointer-events:none}
+#ra-win-root *{box-sizing:border-box}
+.float-badge{position:fixed;left:68vw;top:48vh;width:84px;height:100px;pointer-events:auto;touch-action:none;cursor:grab;user-select:none;filter:drop-shadow(0 0 10px rgba(255,20,55,.6));}
+.float-badge:active{cursor:grabbing}
+.badge-aura{position:absolute;inset:-12px;background:conic-gradient(from 0deg,#ff123c,#fff,#ff123c,#720019,#ff123c);clip-path:polygon(50% 0,94% 17%,88% 76%,50% 100%,12% 76%,6% 17%);filter:blur(10px);opacity:.8;animation:spin 5s linear infinite,pulse 2s ease-in-out infinite}
+.badge-frame{position:absolute;inset:0;padding:3px;background:linear-gradient(145deg,#fff,#ff143d 45%,#680015);clip-path:polygon(50% 0,94% 17%,88% 76%,50% 100%,12% 76%,6% 17%);box-shadow:0 0 24px #ff173f}
+.badge-image{width:100%;height:100%;display:block;object-fit:cover;object-position:center;clip-path:polygon(50% 0,94% 17%,88% 76%,50% 100%,12% 76%,6% 17%);border:0}
+.badge-name{position:absolute;left:50%;bottom:-20px;transform:translateX(-50%);font-size:10px;font-weight:900;letter-spacing:2px;color:white;text-shadow:0 0 8px #ff173f;white-space:nowrap}
+.screen-frame{position:fixed;inset:5px;border:2px solid #ff173f;box-shadow:0 0 12px #ff173f,0 0 28px #ff173f,inset 0 0 15px #ff173f55;pointer-events:none;animation:frameHue 5s linear infinite,framePulse 1.8s ease-in-out infinite alternate}
+@keyframes frameHue{0%,100%{border-color:#ff173f}33%{border-color:#fff}66%{border-color:#d000ff}}
+@keyframes framePulse{to{filter:brightness(1.5);box-shadow:0 0 24px currentColor,0 0 45px #ff173f99,inset 0 0 20px #ff173f55}}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes pulse{50%{opacity:.45;transform:scale(1.08)}}
+.panel-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.62);backdrop-filter:blur(5px);pointer-events:auto;display:grid;place-items:center;padding:16px}
+.key-panel{width:min(310px,calc(100vw - 32px));padding:18px;border:1px solid #ff3457;border-radius:15px;background:linear-gradient(145deg,#191015,#08090d 70%);box-shadow:0 0 30px #ff173f55, inset 0 0 20px #ff173f12;color:#fff}
+.key-title{text-align:center;font-size:17px;font-weight:900;letter-spacing:2px;margin:0 0 5px}
+.key-sub{text-align:center;color:#b9aeb2;font-size:10px;letter-spacing:1px;margin:0 0 15px}
+.key-input{width:100%;height:42px;border:1px solid #49313a;border-radius:8px;background:#09090d;color:#fff;padding:0 11px;outline:none;font-size:12px;letter-spacing:1px}
+.key-input:focus{border-color:#ff3457;box-shadow:0 0 12px #ff173f44}
+.verify-btn{width:100%;height:40px;margin-top:10px;border:0;border-radius:8px;background:linear-gradient(90deg,#ff173f,#b9002a);color:#fff;font-weight:900;letter-spacing:1.5px;cursor:pointer;box-shadow:0 0 16px #ff173f55}
+.panel-message{min-height:15px;margin:9px 0 0;text-align:center;color:#ff8ca0;font-size:10px}
+.analysis-layer{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.analysis-label{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:11px;letter-spacing:4px;font-weight:900;color:#fff;text-shadow:0 0 12px #ff173f;animation:labelPulse .7s ease-in-out infinite alternate}
+@keyframes labelPulse{to{opacity:.35;letter-spacing:6px}}
+.scanline{position:absolute;left:0;width:100%;height:5px;background:#ff173f;box-shadow:0 0 15px #ff173f,0 0 35px #ff173f;animation:scanDown 1.45s linear infinite}
+@keyframes scanDown{from{top:-8px}to{top:100%}}
+.radar{position:absolute;left:50%;top:50%;width:min(55vw,230px);aspect-ratio:1;transform:translate(-50%,-50%);border:1px solid #ff173f88;border-radius:50%;box-shadow:0 0 25px #ff173f33}
+.radar:before,.radar:after{content:"";position:absolute;inset:18%;border:1px solid #ff173f66;border-radius:50%}
+.radar:after{inset:36%}
+.radar-sweep{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 72%,#ff173f88 100%);animation:spin .85s linear infinite}
+.signal-candle{position:fixed;left:50%;top:56%;width:36px;height:132px;transform:translate(-50%,-50%);display:grid;place-items:center;pointer-events:none;animation:candleIn .28s ease-out both}
+.signal-wick{position:absolute;width:4px;height:100%;border-radius:4px;background:var(--c);box-shadow:0 0 13px var(--c),0 0 30px var(--c)}
+.signal-body{position:relative;width:34px;height:76px;border-radius:4px;background:var(--c);box-shadow:0 0 18px var(--c),0 0 42px var(--c),inset 0 0 8px #ffffff77}
+@keyframes candleIn{from{opacity:0;transform:translate(-50%,-42%) scale(.7)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+
+.mode-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.72);backdrop-filter:blur(7px);pointer-events:auto;display:grid;place-items:center;padding:16px}
+.mode-panel{width:min(340px,calc(100vw - 30px));padding:19px;border:1px solid #5c2634;border-radius:17px;background:linear-gradient(145deg,#211018,#09090d 72%);box-shadow:0 0 34px #ff173f44,inset 0 0 22px #ff173f12;color:#fff}
+.mode-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:5px}
+.mode-title{font-size:18px;font-weight:950;letter-spacing:2px}
+.mode-caption{font-size:10px;color:#bbaeb3;letter-spacing:1.1px;margin-bottom:16px}
+.mode-option{display:flex;align-items:center;gap:11px;padding:12px;border:1px solid #38232b;border-radius:11px;background:#0d0b10;margin-top:9px}
+.mode-option.selected{border-color:#ff3155;box-shadow:0 0 14px #ff173f22}
+.mode-copy{flex:1;min-width:0}
+.mode-option-title{font-size:12px;font-weight:900;letter-spacing:.8px}
+.mode-option-desc{font-size:10px;color:#a99ca2;margin-top:4px;line-height:1.4}
+.mode-radio{accent-color:#ff2149;width:17px;height:17px}
+.mode-actions{display:flex;gap:8px;margin-top:15px}
+.mode-btn{flex:1;height:40px;border:1px solid #59303a;border-radius:9px;background:#171016;color:#fff;font-size:11px;font-weight:900;letter-spacing:1px}
+.mode-btn.primary{border:0;background:linear-gradient(90deg,#ff173f,#b9002a);box-shadow:0 0 15px #ff173f44}
+.mode-note{font-size:9px;color:#9c8f95;line-height:1.5;margin-top:11px}
+.mode-status{font-size:9px;color:#ff9aab;min-height:13px;margin-top:8px}
+
+</style>
+</head>
+<body>
+<div id="ra-win-root">
+  <div class="screen-frame"></div>
+  <div class="float-badge" id="badge" aria-label="RA WIN bot">
+    <div class="badge-aura"></div>
+    <div class="badge-frame"><img class="badge-image" src="/ra-win-logo.jpg" alt="RA WIN logo"></div>
+    <div class="badge-name">RA WIN</div>
+  </div>
+  <div id="ui"></div>
+</div>
+<script src="/bot.js"></script>
+</body>
+</html>
